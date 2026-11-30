@@ -569,19 +569,30 @@
                 </button>
             </div>
             
-            <div class="flex w-full max-w-md mb-3 flex-none relative items-center gap-2">
-                <div class="relative w-full">
-                    <select id="ranking-filter" onchange="renderRanking()" class="w-full p-3 rounded-xl text-xs sm:text-sm bg-slate-50 text-slate-700 font-bold border-2 border-slate-200 outline-none focus:border-purple-500 shadow-inner appearance-none cursor-pointer">
-                        <option value="ALL">All Classes (Filter)</option>
+            <!-- Filter Bar: Class + Date + Total Players -->
+            <div class="flex flex-wrap sm:flex-nowrap w-full max-w-2xl mb-3 flex-none relative items-center gap-2">
+                <!-- Class Filter -->
+                <div class="relative flex-1 min-w-[130px]">
+                    <select id="ranking-filter" onchange="renderRanking()" class="w-full p-2.5 sm:p-3 rounded-xl text-xs sm:text-sm bg-slate-50 text-slate-700 font-bold border-2 border-slate-200 outline-none focus:border-purple-500 shadow-inner appearance-none cursor-pointer">
+                        <option value="ALL">All Classes</option>
                         <option value="801">Class 801</option>
                         <option value="802">Class 802</option>
                         <option value="803">Class 803</option>
                         <option value="804">Class 804</option>
                         <option value="805">Class 805</option>
                     </select>
-                    <i class="fa-solid fa-caret-down absolute right-4 top-1/2 transform -translate-y-1/2 text-slate-400 pointer-events-none"></i>
+                    <i class="fa-solid fa-caret-down absolute right-3.5 top-1/2 transform -translate-y-1/2 text-slate-400 pointer-events-none"></i>
                 </div>
-                <span id="ranking-total-badge" class="hidden whitespace-nowrap bg-blue-100 text-blue-700 border border-blue-200 px-3 py-2 rounded-xl text-xs font-black shadow-sm uppercase tracking-wider"></span>
+
+                <!-- Date Filter -->
+                <div class="relative flex-1 min-w-[140px]">
+                    <select id="ranking-date-filter" onchange="renderRanking()" class="w-full p-2.5 sm:p-3 rounded-xl text-xs sm:text-sm bg-slate-50 text-slate-700 font-bold border-2 border-slate-200 outline-none focus:border-purple-500 shadow-inner appearance-none cursor-pointer">
+                        <option value="ALL">All Dates</option>
+                    </select>
+                    <i class="fa-solid fa-calendar-day absolute right-3.5 top-1/2 transform -translate-y-1/2 text-slate-400 pointer-events-none"></i>
+                </div>
+
+                <span id="ranking-total-badge" class="hidden whitespace-nowrap bg-blue-100 text-blue-700 border border-blue-200 px-3 py-2.5 rounded-xl text-xs font-black shadow-sm uppercase tracking-wider"></span>
             </div>
             
             <div class="flex-grow w-full grid grid-cols-1 md:grid-cols-2 gap-4 overflow-y-auto md:overflow-hidden pb-4">
@@ -612,9 +623,17 @@
         const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyEAiLc1_-JZXbHbSKbxt9pv0tce_7YzTvBSKFYdkk8idbg_HTPrSB7o8NTrtTIae0f/exec"; 
         window.leaderboardData = [];
 
+        // Helper to turn timestamp into clean readable date string (e.g., "Nov 30, 2026")
+        window.formatDateKey = function(timestamp) {
+            const num = Number(timestamp);
+            if (!num || num <= 0) return "Unknown Date";
+            const d = new Date(num);
+            if (isNaN(d.getTime())) return "Unknown Date";
+            return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+        };
+
         window.saveToLeaderboardDB = async (name, section, seat, score, max, timeTaken = 999, quizType = 'mcq') => {
             if (!GOOGLE_SCRIPT_URL) return;
-            // Secretly append the quiz type and duration to the section so we don't need to change the Google Sheet structure!
             const data = { name, section: section + '::' + quizType + '::' + timeTaken, seat, score, max };
             try {
                 await fetch(GOOGLE_SCRIPT_URL, {
@@ -637,7 +656,6 @@
                 const response = await fetch(GOOGLE_SCRIPT_URL);
                 const rawData = await response.json();
                 
-                // Parse the quiz type and duration back out of the section field
                 window.leaderboardData = rawData.map(d => {
                     let sec = String(d.section);
                     let qType = 'mcq';
@@ -648,8 +666,11 @@
                         qType = parts[1];
                         if (parts.length > 2) duration = parseInt(parts[2], 10) || 999999;
                     }
-                    return { ...d, section: sec, quizType: qType, duration: duration };
+                    const dateStr = window.formatDateKey(d.date);
+                    return { ...d, section: sec, quizType: qType, duration: duration, dateStr: dateStr };
                 });
+
+                window.populateDateFilter();
                 
                 if (window.currentTab === 'ranking') window.renderRanking();
                 if (refreshBtn) refreshBtn.querySelector('i').classList.remove('fa-spin');
@@ -657,6 +678,39 @@
                 console.error("Leaderboard fetch error:", error);
                 const refreshBtn = document.getElementById('btn-refresh-ranking');
                 if (refreshBtn) refreshBtn.querySelector('i').classList.remove('fa-spin');
+            }
+        };
+
+        window.populateDateFilter = function() {
+            const dateSelect = document.getElementById('ranking-date-filter');
+            if (!dateSelect) return;
+            const currentVal = dateSelect.value;
+
+            // Collect unique dates sorted newest first
+            const dateMap = new Map();
+            window.leaderboardData.forEach(d => {
+                if (d.dateStr && d.dateStr !== "Unknown Date") {
+                    const ts = Number(d.date) || 0;
+                    if (!dateMap.has(d.dateStr) || ts > dateMap.get(d.dateStr)) {
+                        dateMap.set(d.dateStr, ts);
+                    }
+                }
+            });
+
+            const sortedDates = Array.from(dateMap.entries())
+                .sort((a, b) => b[1] - a[1])
+                .map(entry => entry[0]);
+
+            dateSelect.innerHTML = '<option value="ALL">All Dates</option>';
+            sortedDates.forEach(dateStr => {
+                const opt = document.createElement('option');
+                opt.value = dateStr;
+                opt.innerText = dateStr;
+                dateSelect.appendChild(opt);
+            });
+
+            if (sortedDates.includes(currentVal)) {
+                dateSelect.value = currentVal;
             }
         };
         
@@ -715,7 +769,6 @@
                 osc.start(now);
                 osc.stop(now + 0.05);
             } else if (type === 'match') {
-                // Electric Zap Sound
                 osc.type = 'sawtooth';
                 osc.frequency.setValueAtTime(150, now);
                 osc.frequency.exponentialRampToValueAtTime(800, now + 0.1);
@@ -1045,7 +1098,6 @@
             const btnIcon = document.getElementById('quiz-btn-icon');
             const panel = document.getElementById('quiz-login-panel');
             
-            // Start scanning effect
             panel.classList.add('scan-active');
             btn.disabled = true;
             btnText.innerText = "SCANNING...";
@@ -1058,7 +1110,6 @@
                 clearInterval(scanInterval);
                 playSfx('granted');
                 
-                // Access granted styling
                 panel.classList.remove('scan-active');
                 panel.classList.add('access-granted');
                 btnText.innerText = "ACCESS GRANTED";
@@ -1078,7 +1129,6 @@
                     document.getElementById('quiz-login-panel').classList.add('hidden');
                     document.getElementById('quiz-active-panel').classList.remove('hidden');
                     
-                    // Reset styling for next time
                     btn.disabled = false;
                     btnText.innerText = "Start Quiz";
                     btnIcon.className = "fa-solid fa-bolt";
@@ -1095,7 +1145,7 @@
             mcqQuestions = shuffle([...vocabData]);
             mcqCurrentIndex = 0;
             mcqScore = 0;
-            mcqStartTime = Date.now(); // Start the stopwatch
+            mcqStartTime = Date.now();
             
             clearInterval(mcqTimerInterval);
             document.getElementById('quiz-timer-text').innerHTML = '<i class="fa-solid fa-stopwatch mr-1"></i>00:00';
@@ -1159,7 +1209,7 @@
             document.getElementById('quiz-active-panel').classList.add('hidden');
             document.getElementById('quiz-result-panel').classList.remove('hidden');
             const seatFormatted = mcqStudentInfo.seat.toString().padStart(2, '0');
-            const timeTaken = Math.floor((Date.now() - mcqStartTime) / 1000); // Calculate seconds taken
+            const timeTaken = Math.floor((Date.now() - mcqStartTime) / 1000);
             document.getElementById('quiz-final-student').innerText = `${mcqStudentInfo.name} | ${mcqStudentInfo.section}-${seatFormatted}`;
             document.getElementById('quiz-final-score').innerText = `${mcqScore}/${mcqQuestions.length}`;
             if (window.saveToLeaderboardDB) {
@@ -1238,7 +1288,6 @@
                     document.getElementById('voice-login-panel').classList.add('hidden');
                     document.getElementById('voice-active-panel').classList.remove('hidden');
                     
-                    // Reset
                     btn.disabled = false;
                     btnText.innerText = "Start Voice Quiz";
                     btnIcon.className = "fa-solid fa-microphone";
@@ -1255,7 +1304,7 @@
             voiceQuestions = shuffle([...vocabData]);
             voiceCurrentIndex = 0;
             voiceScore = 0;
-            voiceStartTime = Date.now(); // Start the stopwatch
+            voiceStartTime = Date.now();
             
             clearInterval(voiceTimerInterval);
             document.getElementById('voice-timer-text').innerHTML = '<i class="fa-solid fa-stopwatch mr-1"></i>00:00';
@@ -1286,7 +1335,7 @@
             document.getElementById('voice-feedback').innerText = "Listening...";
             document.getElementById('voice-feedback').className = "text-sm font-bold text-blue-500 mb-2 h-5 text-center animate-pulse";
             
-            try { recognition.start(); } catch(e) { /* catch if already started */ }
+            try { recognition.start(); } catch(e) {}
             
             recognition.onresult = (event) => {
                 const transcript = event.results[0][0].transcript.toLowerCase().replace(/[.,!?]/g, '').trim();
@@ -1296,17 +1345,14 @@
                 
                 let isMatch = false;
 
-                // 1. Standard Match Check
                 if (transcript.includes(target) || target.includes(transcript) || transcript === target) {
                     isMatch = true;
                 } else {
-                    // 2. Leniency Check for difficult, short words the browser misinterprets
                     const leniencyMap = {
                         'oil': ['all', 'owl', 'isle', 'i\'ll', 'oh well', 'old', 'boil', 'boyle', 'al', 'oy', 'ohio', 'oh', 'o', 'boy', 'toy', 'foil', 'soil', 'toil', 'awe', 'owe', 'hole', 'whole', 'earl', 'url', 'are'],
                         'coal': ['cold', 'call', 'cole', 'cool', 'coke', 'goal', 'hole', 'bowl', 'cow', 'kohl', 'go', 'code', 'coat', 'core', 'corn', 'comb', 'clone', 'close', 'cope', 'col', 'cove', 'gold', 'toll', 'pole', 'pull']
                     };
                     if (leniencyMap[target]) {
-                        // Check if any of the lenient words are in the transcript
                         isMatch = leniencyMap[target].some(alt => transcript.includes(alt) || transcript === alt);
                     }
                 }
@@ -1343,7 +1389,7 @@
             document.getElementById('voice-active-panel').classList.add('hidden');
             document.getElementById('voice-result-panel').classList.remove('hidden');
             const seatFormatted = voiceStudentInfo.seat.toString().padStart(2, '0');
-            const timeTaken = Math.floor((Date.now() - voiceStartTime) / 1000); // Calculate seconds taken
+            const timeTaken = Math.floor((Date.now() - voiceStartTime) / 1000);
             document.getElementById('voice-final-student').innerText = `${voiceStudentInfo.name} | ${voiceStudentInfo.section}-${seatFormatted}`;
             document.getElementById('voice-final-score').innerText = `${voiceScore}/${voiceQuestions.length}`;
             if (window.saveToLeaderboardDB) {
@@ -1360,8 +1406,8 @@
 
         // --- CATEGORY 5: RANKING LOGIC ---
         function loadRanking() { 
-            renderRanking(); // Render cached data first for speed
-            window.initLeaderboardListener(); // Immediately fetch fresh data in background
+            renderRanking();
+            window.initLeaderboardListener();
         }
 
         function forceRefreshRanking() {
@@ -1373,6 +1419,7 @@
             const listMCQ = document.getElementById('ranking-list-mcq');
             const listVoice = document.getElementById('ranking-list-voice');
             const filter = document.getElementById('ranking-filter').value;
+            const dateFilter = document.getElementById('ranking-date-filter').value;
             const totalBadge = document.getElementById('ranking-total-badge');
             
             listMCQ.innerHTML = '';
@@ -1383,20 +1430,23 @@
             if (filter !== "ALL") {
                 board = board.filter(entry => String(entry.section).trim() === filter);
             }
+
+            if (dateFilter !== "ALL") {
+                board = board.filter(entry => entry.dateStr === dateFilter);
+            }
             
             const mcqMap = {};
             const voiceMap = {};
-            const uniqueStudents = new Set(); // For the total players counter
+            const uniqueStudents = new Set();
 
             board.forEach(entry => {
-                // FIX: Force EVERYTHING to be a string before trimming, in case a student entered a pure number as their name!
                 const normalizedName = String(entry.name || "").trim().toUpperCase();
                 const cleanSection = String(entry.section || "").trim();
                 const cleanSeat = String(entry.seat || "").trim();
                 const studentKey = `${cleanSection}-${cleanSeat}-${normalizedName}`;
                 const displayName = String(entry.name || "").trim();
                 
-                uniqueStudents.add(studentKey); // Count unique participants
+                uniqueStudents.add(studentKey);
                 
                 let currentScore = Number(entry.score) || 0;
                 let currentDuration = Number(entry.duration) || 999999;
@@ -1412,13 +1462,11 @@
                 }
             });
             
-            // Update total badge
             if (totalBadge) {
                 totalBadge.classList.remove('hidden');
                 totalBadge.innerText = `${uniqueStudents.size} Player${uniqueStudents.size !== 1 ? 's' : ''}`;
             }
             
-            // Sort arrays safely using numbers
             let mcqBoard = Object.values(mcqMap).sort((a, b) => {
                 if (b.score !== a.score) return b.score - a.score; 
                 if (a.duration !== b.duration) return a.duration - b.duration; 
@@ -1442,6 +1490,9 @@
                     const medalColors = ['text-yellow-400', 'text-slate-300', 'text-amber-600'];
                     const rankIcon = isTop3 ? `<i class="fa-solid fa-medal ${medalColors[index]} text-2xl drop-shadow-md"></i>` : `<span class="text-slate-400 font-black w-6 text-center text-lg">${index + 1}</span>`;
                     const displayId = `${entry.section}-${entry.seat}`;
+                    const dateBadge = entry.dateStr && entry.dateStr !== "Unknown Date" 
+                        ? `<span class="ml-1.5 text-[10px] text-purple-600 bg-purple-100/80 px-1.5 py-0.5 rounded font-bold"><i class="fa-regular fa-calendar mr-0.5"></i>${entry.dateStr}</span>` 
+                        : '';
                     const timeBadge = entry.duration < 999999 ? `<div class="text-[10px] text-slate-500 font-bold mt-1 text-right bg-slate-200/50 rounded px-1.5 py-0.5 flex items-center justify-end gap-1"><i class="fa-solid fa-stopwatch text-slate-400"></i> ${entry.duration}s</div>` : '';
 
                     const item = document.createElement('div');
@@ -1450,8 +1501,10 @@
                         <div class="flex items-center space-x-3 sm:space-x-4 overflow-hidden">
                             <div class="w-8 flex justify-center flex-none">${rankIcon}</div>
                             <div class="truncate">
-                                <div class="font-black text-slate-800 text-sm sm:text-base truncate max-w-[130px] sm:max-w-[160px]">${entry.name}</div>
-                                <div class="text-[10px] sm:text-xs text-slate-500 font-bold tracking-wider">${displayId}</div>
+                                <div class="font-black text-slate-800 text-sm sm:text-base truncate max-w-[140px] sm:max-w-[180px]">${entry.name}</div>
+                                <div class="text-[10px] sm:text-xs text-slate-500 font-bold tracking-wider flex items-center flex-wrap gap-y-0.5 mt-0.5">
+                                    <span>${displayId}</span>${dateBadge}
+                                </div>
                             </div>
                         </div>
                         <div class="flex flex-col items-end flex-none">
