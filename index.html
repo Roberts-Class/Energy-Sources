@@ -24,7 +24,7 @@
         
         .custom-scrollbar::-webkit-scrollbar { width: 6px; }
         .custom-scrollbar::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); border-radius: 10px; }
-        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 10px; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(148,163,184,0.4); border-radius: 10px; }
 
         /* Animated Mesh Gradient Background */
         body {
@@ -138,6 +138,14 @@
         .badge-bio { background: linear-gradient(135deg, #10b981, #047857); }
         .badge-fossil { background: linear-gradient(135deg, #64748b, #334155); }
         .badge-nuclear { background: linear-gradient(135deg, #a855f7, #7e22ce); }
+
+        /* Active Dialogue Line Highlight */
+        .dialogue-speaking {
+            border-color: #f59e0b !important;
+            background: #fef9c3 !important;
+            transform: scale(1.015);
+            box-shadow: 0 6px 20px rgba(245, 158, 11, 0.25);
+        }
 
         /* Thematic Environment Effects */
         .wave-container {
@@ -264,34 +272,37 @@
 
     <!-- Header / Navigation -->
     <header class="glass flex-none z-20 shadow-lg border-b border-white/20">
-        <div class="max-w-7xl mx-auto px-4 py-2 flex justify-between items-center">
+        <div class="max-w-7xl mx-auto px-4 py-2 flex justify-between items-center gap-2">
             
-            <div class="flex items-center space-x-2">
+            <div class="flex items-center space-x-2 flex-none">
                 <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-yellow-400 via-amber-500 to-red-500 flex items-center justify-center text-white shadow-lg shadow-amber-500/30 animate-pulse">
                     <i class="fa-solid fa-bolt text-xl"></i>
                 </div>
-                <div>
+                <div class="hidden sm:block">
                     <h1 class="text-xl font-extrabold text-white tracking-wide glow-text">ENERGY <span class="text-yellow-400">SOURCES</span></h1>
                     <p class="text-[10px] text-slate-300 font-bold uppercase tracking-wider">Interactive Master</p>
                 </div>
             </div>
 
             <!-- Tab Buttons -->
-            <div class="flex space-x-1 sm:space-x-2 bg-slate-900/50 p-1 rounded-2xl border border-white/10 backdrop-blur-md overflow-x-auto custom-scrollbar">
-                <button onclick="switchTab('learn')" id="tab-learn" class="px-3 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-blue-500 to-indigo-600 text-white shadow-md transition-all duration-300 flex items-center space-x-1.5 whitespace-nowrap">
+            <div class="flex space-x-1 sm:space-x-1.5 bg-slate-900/50 p-1 rounded-2xl border border-white/10 backdrop-blur-md overflow-x-auto custom-scrollbar">
+                <button onclick="switchTab('learn')" id="tab-learn" class="px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-blue-500 to-indigo-600 text-white shadow-md transition-all duration-300 flex items-center space-x-1.5 whitespace-nowrap">
                     <i class="fa-solid fa-book-open"></i><span>1. Learn</span>
                 </button>
-                <button onclick="switchTab('game')" id="tab-game" class="px-3 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white hover:bg-white/10 transition-all duration-300 flex items-center space-x-1.5 whitespace-nowrap">
+                <button onclick="switchTab('game')" id="tab-game" class="px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white hover:bg-white/10 transition-all duration-300 flex items-center space-x-1.5 whitespace-nowrap">
                     <i class="fa-solid fa-gamepad"></i><span>2. Game</span>
                 </button>
-                <button onclick="switchTab('quiz')" id="tab-quiz" class="px-3 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white hover:bg-white/10 transition-all duration-300 flex items-center space-x-1.5 whitespace-nowrap">
+                <button onclick="switchTab('quiz')" id="tab-quiz" class="px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white hover:bg-white/10 transition-all duration-300 flex items-center space-x-1.5 whitespace-nowrap">
                     <i class="fa-solid fa-pen-to-square"></i><span>3. Quiz</span>
                 </button>
-                <button onclick="switchTab('voice')" id="tab-voice" class="px-3 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white hover:bg-white/10 transition-all duration-300 flex items-center space-x-1.5 whitespace-nowrap">
+                <button onclick="switchTab('voice')" id="tab-voice" class="px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white hover:bg-white/10 transition-all duration-300 flex items-center space-x-1.5 whitespace-nowrap">
                     <i class="fa-solid fa-microphone"></i><span>4. Voice</span>
                 </button>
-                <button onclick="switchTab('ranking')" id="tab-ranking" class="px-3 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white hover:bg-white/10 transition-all duration-300 flex items-center space-x-1.5 whitespace-nowrap">
+                <button onclick="switchTab('ranking')" id="tab-ranking" class="px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white hover:bg-white/10 transition-all duration-300 flex items-center space-x-1.5 whitespace-nowrap">
                     <i class="fa-solid fa-ranking-star"></i><span>5. Rank</span>
+                </button>
+                <button onclick="switchTab('talk')" id="tab-talk" class="px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white hover:bg-white/10 transition-all duration-300 flex items-center space-x-1.5 whitespace-nowrap">
+                    <i class="fa-solid fa-comments"></i><span>6. Talk</span>
                 </button>
             </div>
         </div>
@@ -616,6 +627,98 @@
             </div>
         </section>
 
+        <!-- ================= CATEGORY 6: CONVERSATION PRACTICE ================= -->
+        <section id="sec-talk" class="w-full h-full flex flex-col items-center justify-between py-1 hidden opacity-0 transition-all duration-500 absolute inset-0 p-3 sm:p-4 max-w-6xl mx-auto">
+            
+            <!-- VIEW A: SCENE SELECTION GRID -->
+            <div id="talk-grid-view" class="w-full h-full flex flex-col items-center justify-between min-h-0">
+                <div class="text-center w-full flex-none mb-2">
+                    <span class="inline-block px-3 py-1 rounded-full text-xs font-bold text-white shadow-md mb-1 bg-gradient-to-r from-cyan-500 to-blue-600 uppercase tracking-wider"><i class="fa-solid fa-comments mr-1"></i> Speaking Practice</span>
+                    <h2 class="text-xl sm:text-3xl font-black text-white glow-text">Choose a Scene</h2>
+                </div>
+
+                <div id="talk-scenes-grid" class="flex-grow min-h-0 w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 overflow-y-auto custom-scrollbar p-2 content-start sm:content-center">
+                    <!-- Scene cards dynamically generated -->
+                </div>
+            </div>
+
+            <!-- VIEW B: ACTIVE SCENE (FULL SCREEN LIKE LEARN TAB) -->
+            <div id="talk-scene-view" class="hidden w-full h-full flex flex-col items-center justify-between min-h-0">
+                <!-- Compact Top Header -->
+                <div class="flex items-center justify-between w-full max-w-6xl flex-none px-1">
+                    <button onclick="closeScene()" class="px-3 sm:px-4 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white font-bold text-xs sm:text-sm border border-white/20 flex items-center gap-2 transition-all active:scale-95">
+                        <i class="fa-solid fa-table-cells-large"></i><span>All Scenes</span>
+                    </button>
+                    <div class="flex items-center gap-2 sm:gap-3">
+                        <span id="scene-badge" class="inline-block px-3 py-1 rounded-full text-xs font-bold text-white shadow-md uppercase tracking-wider badge-wind">Scene 1</span>
+                        <h2 id="scene-title" class="text-base sm:text-2xl font-black text-white glow-text truncate max-w-[200px] sm:max-w-none">At an Energy Exhibition</h2>
+                    </div>
+                    <span id="scene-counter" class="bg-slate-900/70 text-slate-200 px-3 py-1 rounded-full text-xs font-extrabold border border-white/15">1 / 5</span>
+                </div>
+
+                <!-- Wide Widescreen Card (Image Left + Conversation Right) -->
+                <div class="w-full max-w-6xl flex-grow min-h-0 my-2 flex flex-col">
+                    <div class="w-full h-full glass-card rounded-3xl p-4 sm:p-6 flex flex-col md:flex-row gap-4 sm:gap-6 border-4 border-white/80 shadow-2xl overflow-hidden min-h-0">
+                        
+                        <!-- Left: Scene Display Picture (Built-in Animated Vector Illustration) -->
+                        <div class="w-full md:w-5/12 h-44 md:h-full flex flex-col items-center justify-center relative group min-h-0 flex-none md:flex-initial">
+                            <div id="scene-art-container" class="w-full h-full rounded-2xl overflow-hidden bg-slate-100 border-2 border-slate-200/80 shadow-inner flex items-center justify-center">
+                                <!-- Scene SVG injected here -->
+                            </div>
+                        </div>
+
+                        <!-- Right: Conversation Script -->
+                        <div class="w-full md:w-7/12 flex-grow min-h-0 flex flex-col">
+                            <div class="flex items-center justify-between mb-2 flex-none px-1">
+                                <span class="text-xs sm:text-sm font-extrabold text-slate-500 uppercase tracking-wider">
+                                    <i class="fa-solid fa-comment-dots text-blue-500 mr-1.5"></i>Tap any line to listen
+                                </span>
+                                <!-- Translate Toggle Button -->
+                                <button onclick="toggleTranslation()" id="btn-translate" class="px-3.5 py-1.5 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-700 font-extrabold text-xs sm:text-sm transition-all flex items-center gap-1.5 shadow-sm active:scale-95">
+                                    <i class="fa-solid fa-language text-base"></i>
+                                    <span id="btn-translate-text">Translate (中文)</span>
+                                </button>
+                            </div>
+
+                            <!-- Dialogue Lines Container -->
+                            <div id="scene-dialogue-list" class="flex-grow min-h-0 overflow-y-auto custom-scrollbar pr-1.5 space-y-2.5 sm:space-y-3 flex flex-col justify-center">
+                                <!-- Dialogue bubbles injected by JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Controls Bar (Always Visible, Matching Learn Tab) -->
+                <div class="flex-none w-full max-w-2xl flex justify-between items-center bg-slate-900/90 backdrop-blur-xl px-4 py-2 rounded-full shadow-2xl border border-white/20">
+                    <button onclick="prevScene()" class="w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-all duration-300 hover:scale-110 active:scale-95 shadow-md" title="Previous Scene">
+                        <i class="fa-solid fa-arrow-left text-lg"></i>
+                    </button>
+
+                    <div class="flex items-center space-x-3 sm:space-x-4">
+                        <!-- Speed Toggle -->
+                        <div class="flex items-center bg-white/10 p-1 rounded-full border border-white/20">
+                            <button onclick="setTalkSpeed(1.0)" id="talk-speed-1" class="px-3 py-1.5 rounded-full bg-yellow-400 text-slate-900 font-black text-xs sm:text-sm transition-all shadow-md">
+                                1.0x
+                            </button>
+                            <button onclick="setTalkSpeed(0.7)" id="talk-speed-07" class="px-3 py-1.5 rounded-full text-yellow-300 hover:text-white font-bold text-xs sm:text-sm transition-all">
+                                0.7x
+                            </button>
+                        </div>
+
+                        <!-- Play Entire Conversation Button -->
+                        <button onclick="togglePlayAllDialogue()" id="btn-play-all" class="px-5 py-2.5 rounded-full bg-gradient-to-tr from-yellow-400 to-amber-500 hover:from-yellow-300 hover:to-amber-400 text-slate-900 font-black text-xs sm:text-sm flex items-center gap-2 shadow-lg shadow-amber-500/40 transition-all transform hover:scale-105 active:scale-95">
+                            <i class="fa-solid fa-play" id="btn-play-all-icon"></i>
+                            <span id="btn-play-all-text">Play All</span>
+                        </button>
+                    </div>
+
+                    <button onclick="nextScene()" class="w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-all duration-300 hover:scale-110 active:scale-95 shadow-md" title="Next Scene">
+                        <i class="fa-solid fa-arrow-right text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <!-- Database Storage Logic -->
@@ -623,7 +726,6 @@
         const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyEAiLc1_-JZXbHbSKbxt9pv0tce_7YzTvBSKFYdkk8idbg_HTPrSB7o8NTrtTIae0f/exec"; 
         window.leaderboardData = [];
 
-        // Helper to turn timestamp into clean readable date string (e.g., "Nov 30, 2026")
         window.formatDateKey = function(timestamp) {
             const num = Number(timestamp);
             if (!num || num <= 0) return "Unknown Date";
@@ -686,7 +788,6 @@
             if (!dateSelect) return;
             const currentVal = dateSelect.value;
 
-            // Collect unique dates sorted newest first
             const dateMap = new Map();
             window.leaderboardData.forEach(d => {
                 if (d.dateStr && d.dateStr !== "Unknown Date") {
@@ -714,7 +815,6 @@
             }
         };
         
-        // Auto-poll every 10 seconds if on the ranking tab
         setInterval(() => {
             if (window.currentTab === 'ranking') {
                 window.initLeaderboardListener();
@@ -725,7 +825,7 @@
     </script>
 
     <script>
-        // --- DATA ---
+        // --- VOCAB DATA ---
         const vocabData = [
             { en: "Renewable energy", img: "images/renewable_energy.png", category: "badge-bio", syllables: "Re·new·a·ble en·er·gy" },
             { en: "Solar energy", img: "images/solar_energy.png", category: "badge-solar", syllables: "So·lar en·er·gy" },
@@ -743,6 +843,502 @@
             { en: "Offshore wind farm", img: "images/offshore_wind_farm.png", category: "badge-wind", syllables: "Off·shore wind farm" },
             { en: "Offshore wind turbine", img: "images/offshore_wind_turbine.png", category: "badge-wind", syllables: "Off·shore wind tur·bine" },
             { en: "Onshore wind power", img: "images/onshore_wind_power.png", category: "badge-wind", syllables: "On·shore wind pow·er" }
+        ];
+
+        // --- BUILT-IN CUSTOM SCENE ILLUSTRATIONS (Student A = Blue, Student B = Green) ---
+        const sceneIllustrations = {
+            1: `
+                <svg viewBox="0 0 600 420" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="s1-wall" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#e0f2fe"/><stop offset="100%" stop-color="#f8fafc"/>
+                        </linearGradient>
+                        <linearGradient id="s1-floor" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#cbd5e1"/><stop offset="100%" stop-color="#94a3b8"/>
+                        </linearGradient>
+                        <linearGradient id="s1-banner" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#059669"/><stop offset="100%" stop-color="#0284c7"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Hall Background -->
+                    <rect width="600" height="310" fill="url(#s1-wall)"/>
+                    <rect y="310" width="600" height="110" fill="url(#s1-floor)"/>
+                    <line x1="0" y1="310" x2="600" y2="310" stroke="#64748b" stroke-width="3"/>
+                    <!-- Hanging Expo Banner -->
+                    <line x1="150" y1="0" x2="150" y2="35" stroke="#64748b" stroke-width="3"/>
+                    <line x1="450" y1="0" x2="450" y2="35" stroke="#64748b" stroke-width="3"/>
+                    <rect x="105" y="25" width="390" height="46" rx="12" fill="url(#s1-banner)"/>
+                    <text x="300" y="55" text-anchor="middle" fill="#ffffff" font-family="Outfit, sans-serif" font-weight="900" font-size="22" letter-spacing="2">RENEWABLE ENERGY EXPO</text>
+                    <!-- 5 Exhibition Display Boards -->
+                    <!-- 1. Solar -->
+                    <rect x="35" y="100" width="96" height="120" rx="10" fill="#fffbeb" stroke="#f59e0b" stroke-width="4"/>
+                    <circle cx="83" cy="145" r="22" fill="#fbbf24"/>
+                    <g stroke="#f59e0b" stroke-width="4" stroke-linecap="round">
+                        <line x1="83" y1="112" x2="83" y2="119"/><line x1="83" y1="171" x2="83" y2="178"/>
+                        <line x1="50" y1="145" x2="57" y2="145"/><line x1="109" y1="145" x2="116" y2="145"/>
+                    </g>
+                    <text x="83" y="206" text-anchor="middle" fill="#b45309" font-weight="800" font-size="13">SOLAR</text>
+                    <!-- 2. Wind -->
+                    <rect x="145" y="100" width="96" height="120" rx="10" fill="#ecfeff" stroke="#06b6d4" stroke-width="4"/>
+                    <rect x="190" y="145" width="6" height="45" fill="#475569"/>
+                    <g transform="translate(193,145)">
+                        <g>
+                            <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="4s" repeatCount="indefinite"/>
+                            <path d="M0,0 L-4,-28 L4,-28 Z" fill="#0891b2"/>
+                            <path d="M0,0 L26,12 L22,19 Z" fill="#0891b2"/>
+                            <path d="M0,0 L-22,19 L-26,12 Z" fill="#0891b2"/>
+                        </g>
+                        <circle r="5" fill="#0e7490"/>
+                    </g>
+                    <text x="193" y="206" text-anchor="middle" fill="#0e7490" font-weight="800" font-size="13">WIND</text>
+                    <!-- 3. Hydro -->
+                    <rect x="255" y="100" width="96" height="120" rx="10" fill="#eff6ff" stroke="#3b82f6" stroke-width="4"/>
+                    <path d="M303,120 C303,120 326,152 326,166 C326,179 316,188 303,188 C290,188 280,179 280,166 C280,152 303,120 303,120 Z" fill="#3b82f6"/>
+                    <path d="M294,168 C294,174 298,178 303,178" fill="none" stroke="#bfdbfe" stroke-width="4" stroke-linecap="round"/>
+                    <text x="303" y="206" text-anchor="middle" fill="#1d4ed8" font-weight="800" font-size="13">WATER</text>
+                    <!-- 4. Geothermal -->
+                    <rect x="365" y="100" width="96" height="120" rx="10" fill="#fff7ed" stroke="#f97316" stroke-width="4"/>
+                    <path d="M383,185 L413,138 L443,185 Z" fill="#9a3412"/>
+                    <path d="M405,150 L413,138 L421,150 L416,155 L410,152 Z" fill="#f97316"/>
+                    <path d="M405,130 Q400,120 407,112 M418,128 Q423,118 416,110" fill="none" stroke="#fb923c" stroke-width="4" stroke-linecap="round"/>
+                    <text x="413" y="206" text-anchor="middle" fill="#c2410c" font-weight="800" font-size="12">GEOTHERMAL</text>
+                    <!-- 5. Biomass -->
+                    <rect x="475" y="100" width="96" height="120" rx="10" fill="#ecfdf5" stroke="#10b981" stroke-width="4"/>
+                    <path d="M523,182 C495,182 492,148 523,122 C554,148 551,182 523,182 Z" fill="#10b981"/>
+                    <line x1="523" y1="132" x2="523" y2="188" stroke="#065f46" stroke-width="3.5" stroke-linecap="round"/>
+                    <text x="523" y="206" text-anchor="middle" fill="#047857" font-weight="800" font-size="13">BIOMASS</text>
+                    <!-- Exhibition Counter / Table -->
+                    <rect x="60" y="245" width="480" height="65" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="4"/>
+                    <rect x="60" y="245" width="480" height="14" rx="4" fill="#10b981"/>
+                    <!-- Mini Solar Panel Model on Table -->
+                    <polygon points="105,245 145,220 175,220 135,245" fill="#1d4ed8" stroke="#93c5fd" stroke-width="2"/>
+                    <!-- Student A (Blue) -->
+                    <g transform="translate(210,275)">
+                        <rect x="-18" y="32" width="36" height="68" rx="14" fill="#2563eb"/>
+                        <circle cx="0" cy="8" r="22" fill="#fed7aa"/>
+                        <path d="M-22,6 C-22,-14 22,-14 22,6 C14,-2 -14,-2 -22,6 Z" fill="#1e293b"/>
+                        <circle cx="-7" cy="9" r="2.5" fill="#0f172a"/><circle cx="7" cy="9" r="2.5" fill="#0f172a"/>
+                        <path d="M-5,18 Q0,23 5,18" fill="none" stroke="#9a3412" stroke-width="2.5" stroke-linecap="round"/>
+                        <!-- Pointing Arm -->
+                        <path d="M-16,45 L-42,15" stroke="#2563eb" stroke-width="11" stroke-linecap="round"/>
+                        <circle cx="-44" cy="13" r="6" fill="#fed7aa"/>
+                        <rect x="-24" y="65" width="48" height="20" rx="8" fill="#1d4ed8"/>
+                        <text x="0" y="79" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">A</text>
+                    </g>
+                    <!-- Student B (Emerald) -->
+                    <g transform="translate(385,275)">
+                        <rect x="-18" y="32" width="36" height="68" rx="14" fill="#059669"/>
+                        <circle cx="0" cy="8" r="22" fill="#fde68a"/>
+                        <path d="M-23,12 C-24,-14 24,-14 23,12 C23,22 18,22 18,8 C10,-4 -10,-4 -18,8 C-18,22 -23,22 -23,12 Z" fill="#451a03"/>
+                        <circle cx="-7" cy="9" r="2.5" fill="#0f172a"/><circle cx="7" cy="9" r="2.5" fill="#0f172a"/>
+                        <path d="M-6,17 Q0,23 6,17" fill="none" stroke="#9a3412" stroke-width="2.5" stroke-linecap="round"/>
+                        <rect x="-24" y="65" width="48" height="20" rx="8" fill="#047857"/>
+                        <text x="0" y="79" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">B</text>
+                    </g>
+                </svg>
+            `,
+            2: `
+                <svg viewBox="0 0 600 420" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="s2-wall" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#1e293b"/><stop offset="100%" stop-color="#334155"/>
+                        </linearGradient>
+                        <linearGradient id="s2-spot" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#fef08a" stop-opacity="0.35"/><stop offset="100%" stop-color="#fef08a" stop-opacity="0"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Museum Gallery Wall & Polished Floor -->
+                    <rect width="600" height="310" fill="url(#s2-wall)"/>
+                    <rect y="310" width="600" height="110" fill="#475569"/>
+                    <rect y="310" width="600" height="6" fill="#94a3b8"/>
+                    <!-- Museum Sign -->
+                    <rect x="130" y="20" width="340" height="44" rx="10" fill="#0f172a" stroke="#f59e0b" stroke-width="3"/>
+                    <text x="300" y="49" text-anchor="middle" fill="#fde047" font-family="Outfit, sans-serif" font-weight="900" font-size="21" letter-spacing="2">ENERGY MUSEUM</text>
+                    <!-- Spotlights -->
+                    <polygon points="95,68 45,250 145,250" fill="url(#s2-spot)"/>
+                    <polygon points="230,68 180,250 280,250" fill="url(#s2-spot)"/>
+                    <polygon points="370,68 320,250 420,250" fill="url(#s2-spot)"/>
+                    <polygon points="505,68 455,250 555,250" fill="url(#s2-spot)"/>
+                    <!-- Case 1: COAL -->
+                    <rect x="45" y="130" width="100" height="100" rx="8" fill="#e2e8f0" fill-opacity="0.15" stroke="#94a3b8" stroke-width="2"/>
+                    <polygon points="68,215 80,185 102,190 120,215" fill="#0f172a"/>
+                    <polygon points="88,215 104,176 125,192 132,215" fill="#1e293b"/>
+                    <rect x="45" y="230" width="100" height="80" fill="#64748b"/>
+                    <rect x="57" y="246" width="76" height="24" rx="4" fill="#0f172a"/>
+                    <text x="95" y="263" text-anchor="middle" fill="#f8fafc" font-weight="800" font-size="13">COAL</text>
+                    <!-- Case 2: OIL -->
+                    <rect x="180" y="130" width="100" height="100" rx="8" fill="#e2e8f0" fill-opacity="0.15" stroke="#94a3b8" stroke-width="2"/>
+                    <rect x="208" y="160" width="44" height="58" rx="5" fill="#f59e0b" stroke="#b45309" stroke-width="3"/>
+                    <line x1="208" y1="178" x2="252" y2="178" stroke="#b45309" stroke-width="3"/>
+                    <line x1="208" y1="200" x2="252" y2="200" stroke="#b45309" stroke-width="3"/>
+                    <path d="M230,174 C230,174 239,187 239,193 C239,198 235,202 230,202 C225,202 221,198 221,193 C221,187 230,174 230,174 Z" fill="#0f172a"/>
+                    <rect x="180" y="230" width="100" height="80" fill="#64748b"/>
+                    <rect x="192" y="246" width="76" height="24" rx="4" fill="#0f172a"/>
+                    <text x="230" y="263" text-anchor="middle" fill="#f8fafc" font-weight="800" font-size="13">OIL</text>
+                    <!-- Case 3: NATURAL GAS -->
+                    <rect x="320" y="130" width="100" height="100" rx="8" fill="#e2e8f0" fill-opacity="0.15" stroke="#94a3b8" stroke-width="2"/>
+                    <path d="M370,152 C370,152 392,182 392,198 C392,211 382,220 370,220 C358,220 348,211 348,198 C348,182 370,152 370,152 Z" fill="#38bdf8"/>
+                    <path d="M370,175 C370,175 381,192 381,202 C381,209 376,214 370,214 C364,214 359,209 359,202 C359,192 370,175 370,175 Z" fill="#e0f2fe"/>
+                    <rect x="320" y="230" width="100" height="80" fill="#64748b"/>
+                    <rect x="328" y="246" width="84" height="24" rx="4" fill="#0f172a"/>
+                    <text x="370" y="263" text-anchor="middle" fill="#f8fafc" font-weight="800" font-size="11">NATURAL GAS</text>
+                    <!-- Case 4: NUCLEAR -->
+                    <rect x="455" y="130" width="100" height="100" rx="8" fill="#e2e8f0" fill-opacity="0.15" stroke="#a855f7" stroke-width="2.5"/>
+                    <g transform="translate(505,182)">
+                        <ellipse rx="28" ry="11" fill="none" stroke="#c084fc" stroke-width="3" transform="rotate(0)"/>
+                        <ellipse rx="28" ry="11" fill="none" stroke="#c084fc" stroke-width="3" transform="rotate(60)"/>
+                        <ellipse rx="28" ry="11" fill="none" stroke="#c084fc" stroke-width="3" transform="rotate(120)"/>
+                        <circle r="7" fill="#e879f9"/>
+                    </g>
+                    <rect x="455" y="230" width="100" height="80" fill="#64748b"/>
+                    <rect x="467" y="246" width="76" height="24" rx="4" fill="#0f172a"/>
+                    <text x="505" y="263" text-anchor="middle" fill="#e879f9" font-weight="800" font-size="12">NUCLEAR</text>
+                    <!-- Velvet Rope -->
+                    <path d="M20,305 Q150,325 300,305 Q450,325 580,305" fill="none" stroke="#dc2626" stroke-width="5"/>
+                    <!-- Student A (Blue) & Student B (Green) -->
+                    <g transform="translate(215,290)">
+                        <rect x="-18" y="30" width="36" height="65" rx="14" fill="#2563eb"/>
+                        <circle cx="0" cy="8" r="21" fill="#fed7aa"/>
+                        <path d="M-21,6 C-21,-14 21,-14 21,6 C12,-2 -12,-2 -21,6 Z" fill="#1e293b"/>
+                        <circle cx="-6" cy="9" r="2.5" fill="#0f172a"/><circle cx="7" cy="9" r="2.5" fill="#0f172a"/>
+                        <path d="M-4,17 Q0,21 4,17" fill="none" stroke="#9a3412" stroke-width="2.5" stroke-linecap="round"/>
+                        <rect x="-22" y="60" width="44" height="20" rx="8" fill="#1d4ed8"/>
+                        <text x="0" y="74" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">A</text>
+                    </g>
+                    <g transform="translate(385,290)">
+                        <rect x="-18" y="30" width="36" height="65" rx="14" fill="#059669"/>
+                        <circle cx="0" cy="8" r="21" fill="#fde68a"/>
+                        <path d="M-22,12 C-23,-14 23,-14 22,12 C22,20 17,20 17,8 C9,-4 -9,-4 -17,8 C-17,20 -22,20 -22,12 Z" fill="#451a03"/>
+                        <circle cx="-7" cy="9" r="2.5" fill="#0f172a"/><circle cx="6" cy="9" r="2.5" fill="#0f172a"/>
+                        <path d="M-5,17 Q0,22 5,17" fill="none" stroke="#9a3412" stroke-width="2.5" stroke-linecap="round"/>
+                        <rect x="-22" y="60" width="44" height="20" rx="8" fill="#047857"/>
+                        <text x="0" y="74" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">B</text>
+                    </g>
+                </svg>
+            `,
+            3: `
+                <svg viewBox="0 0 600 420" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="s3-sky" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#bae6fd"/>
+                        </linearGradient>
+                        <linearGradient id="s3-sea" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#0284c7"/><stop offset="100%" stop-color="#0369a1"/>
+                        </linearGradient>
+                        <linearGradient id="s3-sand" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#fde68a"/><stop offset="100%" stop-color="#f59e0b"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Sky & Sun -->
+                    <rect width="600" height="230" fill="url(#s3-sky)"/>
+                    <circle cx="515" cy="70" r="36" fill="#fde047"/>
+                    <circle cx="515" cy="70" r="46" fill="#fde047" fill-opacity="0.3"/>
+                    <!-- Fluffy Clouds -->
+                    <g fill="#ffffff" fill-opacity="0.9">
+                        <ellipse cx="110" cy="65" rx="40" ry="18"/><ellipse cx="140" cy="58" rx="30" ry="20"/><ellipse cx="82" cy="68" rx="26" ry="14"/>
+                        <ellipse cx="350" cy="50" rx="35" ry="15"/><ellipse cx="378" cy="46" rx="24" ry="16"/>
+                    </g>
+                    <!-- Ocean -->
+                    <rect y="220" width="600" height="115" fill="url(#s3-sea)"/>
+                    <!-- Sparkling Waves -->
+                    <path d="M20,255 Q45,248 70,255 T120,255 M240,275 Q265,268 290,275 T340,275 M430,250 Q455,243 480,250 T530,250" fill="none" stroke="#7dd3fc" stroke-width="3" stroke-linecap="round"/>
+                    <!-- Offshore Wind Turbines (3 in the sea!) -->
+                    <!-- Turbine 1 (Left) -->
+                    <g transform="translate(150,245)">
+                        <rect x="-7" y="-12" width="14" height="14" rx="2" fill="#facc15"/>
+                        <polygon points="-4,-12 4,-12 2,-105 -2,-105" fill="#f8fafc"/>
+                        <g transform="translate(0,-105)">
+                            <g>
+                                <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="5s" repeatCount="indefinite"/>
+                                <path d="M0,0 L-4,-52 L3,-52 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+                                <path d="M0,0 L46,24 L42,30 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+                                <path d="M0,0 L-42,30 L-46,24 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+                            </g>
+                            <circle r="5" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+                        </g>
+                    </g>
+                    <!-- Turbine 2 (Center) -->
+                    <g transform="translate(290,255)">
+                        <rect x="-8" y="-14" width="16" height="16" rx="2" fill="#facc15"/>
+                        <polygon points="-5,-14 5,-14 2.5,-125 -2.5,-125" fill="#f8fafc"/>
+                        <g transform="translate(0,-125)">
+                            <g>
+                                <animateTransform attributeName="transform" type="rotate" from="40" to="400" dur="4.2s" repeatCount="indefinite"/>
+                                <path d="M0,0 L-5,-62 L4,-62 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+                                <path d="M0,0 L55,28 L50,35 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+                                <path d="M0,0 L-50,35 L-55,28 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+                            </g>
+                            <circle r="6" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+                        </g>
+                    </g>
+                    <!-- Turbine 3 (Right) -->
+                    <g transform="translate(430,242)">
+                        <rect x="-7" y="-12" width="14" height="14" rx="2" fill="#facc15"/>
+                        <polygon points="-4,-12 4,-12 2,-100 -2,-100" fill="#f8fafc"/>
+                        <g transform="translate(0,-100)">
+                            <g>
+                                <animateTransform attributeName="transform" type="rotate" from="80" to="440" dur="5.5s" repeatCount="indefinite"/>
+                                <path d="M0,0 L-4,-50 L3,-50 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+                                <path d="M0,0 L44,23 L40,29 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+                                <path d="M0,0 L-40,29 L-44,23 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+                            </g>
+                            <circle r="5" fill="#e2e8f0" stroke="#64748b" stroke-width="1.5"/>
+                        </g>
+                    </g>
+                    <!-- Sandy Beach Shore -->
+                    <path d="M0,320 Q180,295 360,318 T600,310 L600,420 L0,420 Z" fill="url(#s3-sand)"/>
+                    <path d="M0,320 Q180,295 360,318 T600,310" fill="none" stroke="#ffffff" stroke-width="6" stroke-opacity="0.8"/>
+                    <!-- Student A (Blue) pointing at the sea -->
+                    <g transform="translate(170,305)">
+                        <rect x="-18" y="30" width="36" height="68" rx="14" fill="#2563eb"/>
+                        <circle cx="0" cy="8" r="21" fill="#fed7aa"/>
+                        <path d="M-21,6 C-21,-14 21,-14 21,6 C12,-2 -12,-2 -21,6 Z" fill="#1e293b"/>
+                        <circle cx="-6" cy="9" r="2.5" fill="#0f172a"/><circle cx="7" cy="9" r="2.5" fill="#0f172a"/>
+                        <path d="M-4,17 Q0,22 5,17" fill="none" stroke="#9a3412" stroke-width="2.5" stroke-linecap="round"/>
+                        <path d="M16,42 L48,14" stroke="#2563eb" stroke-width="11" stroke-linecap="round"/>
+                        <circle cx="50" cy="12" r="6" fill="#fed7aa"/>
+                        <rect x="-22" y="60" width="44" height="20" rx="8" fill="#1d4ed8"/>
+                        <text x="0" y="74" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">A</text>
+                    </g>
+                    <!-- Student B (Green) -->
+                    <g transform="translate(360,310)">
+                        <rect x="-18" y="30" width="36" height="68" rx="14" fill="#059669"/>
+                        <circle cx="0" cy="8" r="21" fill="#fde68a"/>
+                        <path d="M-22,12 C-23,-14 23,-14 22,12 C22,20 17,20 17,8 C9,-4 -9,-4 -17,8 C-17,20 -22,20 -22,12 Z" fill="#451a03"/>
+                        <circle cx="-7" cy="9" r="2.5" fill="#0f172a"/><circle cx="6" cy="9" r="2.5" fill="#0f172a"/>
+                        <path d="M-5,17 Q0,22 5,17" fill="none" stroke="#9a3412" stroke-width="2.5" stroke-linecap="round"/>
+                        <rect x="-22" y="60" width="44" height="20" rx="8" fill="#047857"/>
+                        <text x="0" y="74" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">B</text>
+                    </g>
+                </svg>
+            `,
+            4: `
+                <svg viewBox="0 0 600 420" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="s4-sky" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#60a5fa"/><stop offset="100%" stop-color="#dbeafe"/>
+                        </linearGradient>
+                        <linearGradient id="s4-hill1" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#22c55e"/><stop offset="100%" stop-color="#15803d"/>
+                        </linearGradient>
+                        <linearGradient id="s4-hill2" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#4ade80"/><stop offset="100%" stop-color="#16a34a"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Sky -->
+                    <rect width="600" height="270" fill="url(#s4-sky)"/>
+                    <circle cx="95" cy="65" r="32" fill="#fef08a"/>
+                    <!-- Clouds -->
+                    <g fill="#ffffff" fill-opacity="0.85">
+                        <ellipse cx="260" cy="60" rx="45" ry="18"/><ellipse cx="295" cy="54" rx="30" ry="18"/>
+                        <ellipse cx="480" cy="72" rx="38" ry="15"/>
+                    </g>
+                    <!-- Distant Blue Mountains -->
+                    <polygon points="0,250 110,125 220,250" fill="#64748b"/>
+                    <polygon points="150,250 300,105 450,250" fill="#475569"/>
+                    <polygon points="360,250 500,130 620,250" fill="#64748b"/>
+                    <!-- Snow Caps -->
+                    <polygon points="300,105 268,136 290,132 302,142 315,131 332,136" fill="#f8fafc"/>
+                    <!-- Rolling Green Hills -->
+                    <path d="M-20,270 Q150,185 330,255 T620,245 L620,420 L-20,420 Z" fill="url(#s4-hill1)"/>
+                    <!-- Onshore Wind Turbines on the Hills! -->
+                    <g transform="translate(155,222)">
+                        <polygon points="-4,0 4,0 2,-95 -2,-95" fill="#ffffff"/>
+                        <g transform="translate(0,-95)">
+                            <g>
+                                <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="4.8s" repeatCount="indefinite"/>
+                                <path d="M0,0 L-4,-48 L3,-48 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+                                <path d="M0,0 L42,22 L38,28 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+                                <path d="M0,0 L-38,28 L-42,22 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+                            </g>
+                            <circle r="5" fill="#cbd5e1"/>
+                        </g>
+                    </g>
+                    <g transform="translate(310,248)">
+                        <polygon points="-4.5,0 4.5,0 2,-105 -2,-105" fill="#ffffff"/>
+                        <g transform="translate(0,-105)">
+                            <g>
+                                <animateTransform attributeName="transform" type="rotate" from="60" to="420" dur="4s" repeatCount="indefinite"/>
+                                <path d="M0,0 L-4.5,-54 L3.5,-54 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+                                <path d="M0,0 L48,25 L44,31 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+                                <path d="M0,0 L-44,31 L-48,25 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+                            </g>
+                            <circle r="5.5" fill="#cbd5e1"/>
+                        </g>
+                    </g>
+                    <g transform="translate(470,232)">
+                        <polygon points="-4,0 4,0 2,-90 -2,-90" fill="#ffffff"/>
+                        <g transform="translate(0,-90)">
+                            <g>
+                                <animateTransform attributeName="transform" type="rotate" from="120" to="480" dur="5.2s" repeatCount="indefinite"/>
+                                <path d="M0,0 L-4,-45 L3,-45 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+                                <path d="M0,0 L40,21 L36,27 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+                                <path d="M0,0 L-36,27 L-40,21 Z" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+                            </g>
+                            <circle r="5" fill="#cbd5e1"/>
+                        </g>
+                    </g>
+                    <!-- Foreground Hill & Scenic Path -->
+                    <path d="M0,335 Q280,285 600,335 L600,420 L0,420 Z" fill="url(#s4-hill2)"/>
+                    <!-- Pine Trees -->
+                    <polygon points="55,340 75,285 95,340" fill="#14532d"/>
+                    <polygon points="510,340 532,280 554,340" fill="#14532d"/>
+                    <!-- Student A (Blue) & Student B (Green) -->
+                    <g transform="translate(215,308)">
+                        <rect x="-18" y="30" width="36" height="66" rx="14" fill="#2563eb"/>
+                        <circle cx="0" cy="8" r="21" fill="#fed7aa"/>
+                        <path d="M-21,6 C-21,-14 21,-14 21,6 C12,-2 -12,-2 -21,6 Z" fill="#1e293b"/>
+                        <circle cx="-6" cy="9" r="2.5" fill="#0f172a"/><circle cx="7" cy="9" r="2.5" fill="#0f172a"/>
+                        <path d="M-4,17 Q0,21 4,17" fill="none" stroke="#9a3412" stroke-width="2.5" stroke-linecap="round"/>
+                        <rect x="-22" y="60" width="44" height="20" rx="8" fill="#1d4ed8"/>
+                        <text x="0" y="74" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">A</text>
+                    </g>
+                    <g transform="translate(385,308)">
+                        <rect x="-18" y="30" width="36" height="66" rx="14" fill="#059669"/>
+                        <circle cx="0" cy="8" r="21" fill="#fde68a"/>
+                        <path d="M-22,12 C-23,-14 23,-14 22,12 C22,20 17,20 17,8 C9,-4 -9,-4 -17,8 C-17,20 -22,20 -22,12 Z" fill="#451a03"/>
+                        <circle cx="-7" cy="9" r="2.5" fill="#0f172a"/><circle cx="6" cy="9" r="2.5" fill="#0f172a"/>
+                        <path d="M-5,17 Q0,22 5,17" fill="none" stroke="#9a3412" stroke-width="2.5" stroke-linecap="round"/>
+                        <rect x="-22" y="60" width="44" height="20" rx="8" fill="#047857"/>
+                        <text x="0" y="74" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">B</text>
+                    </g>
+                </svg>
+            `,
+            5: `
+                <svg viewBox="0 0 600 420" class="w-full h-full object-cover" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="s5-sky" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#312e81"/><stop offset="55%" stop-color="#6366f1"/><stop offset="100%" stop-color="#c4b5fd"/>
+                        </linearGradient>
+                        <linearGradient id="s5-tower" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#cbd5e1"/><stop offset="50%" stop-color="#f8fafc"/><stop offset="100%" stop-color="#94a3b8"/>
+                        </linearGradient>
+                    </defs>
+                    <!-- Sky -->
+                    <rect width="600" height="300" fill="url(#s5-sky)"/>
+                    <!-- Rising White Water Vapor Steam Clouds -->
+                    <g fill="#ffffff" fill-opacity="0.88">
+                        <circle cx="155" cy="88" r="28"/><circle cx="185" cy="70" r="34"/><circle cx="220" cy="60" r="26"/>
+                        <circle cx="315" cy="96" r="24"/><circle cx="345" cy="78" r="30"/><circle cx="378" cy="68" r="22"/>
+                    </g>
+                    <!-- Hyperbolic Cooling Tower 1 -->
+                    <path d="M100,295 Q128,200 120,115 L192,115 Q184,200 212,295 Z" fill="url(#s5-tower)" stroke="#64748b" stroke-width="2"/>
+                    <!-- Hyperbolic Cooling Tower 2 -->
+                    <path d="M265,295 Q290,208 282,128 L348,128 Q340,208 365,295 Z" fill="url(#s5-tower)" stroke="#64748b" stroke-width="2"/>
+                    <!-- Reactor Containment Dome -->
+                    <path d="M405,295 L405,215 A55,55 0 0,1 515,215 L515,295 Z" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+                    <rect x="385" y="245" width="150" height="50" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+                    <!-- Glowing Purple Atom Symbol on Reactor -->
+                    <g transform="translate(460,210)">
+                        <circle r="24" fill="#4c1d95" fill-opacity="0.85"/>
+                        <ellipse rx="17" ry="6.5" fill="none" stroke="#e879f9" stroke-width="2" transform="rotate(0)"/>
+                        <ellipse rx="17" ry="6.5" fill="none" stroke="#e879f9" stroke-width="2" transform="rotate(60)"/>
+                        <ellipse rx="17" ry="6.5" fill="none" stroke="#e879f9" stroke-width="2" transform="rotate(120)"/>
+                        <circle r="4" fill="#fde047"/>
+                    </g>
+                    <!-- Green Ground & Visitor Lookout -->
+                    <rect y="295" width="600" height="125" fill="#15803d"/>
+                    <rect y="335" width="600" height="85" fill="#475569"/>
+                    <!-- Safety Railing -->
+                    <line x1="0" y1="312" x2="600" y2="312" stroke="#cbd5e1" stroke-width="4"/>
+                    <line x1="0" y1="325" x2="600" y2="325" stroke="#cbd5e1" stroke-width="3"/>
+                    <!-- Signpost -->
+                    <rect x="62" y="255" width="84" height="36" rx="6" fill="#fef08a" stroke="#ca8a04" stroke-width="3"/>
+                    <text x="104" y="272" text-anchor="middle" fill="#854d0e" font-weight="900" font-size="11">NUCLEAR</text>
+                    <text x="104" y="285" text-anchor="middle" fill="#854d0e" font-weight="800" font-size="10">POWER PLANT</text>
+                    <rect x="101" y="291" width="6" height="44" fill="#64748b"/>
+                    <!-- Student A (Blue) & Student B (Green) -->
+                    <g transform="translate(225,305)">
+                        <rect x="-18" y="30" width="36" height="66" rx="14" fill="#2563eb"/>
+                        <circle cx="0" cy="8" r="21" fill="#fed7aa"/>
+                        <path d="M-21,6 C-21,-14 21,-14 21,6 C12,-2 -12,-2 -21,6 Z" fill="#1e293b"/>
+                        <circle cx="-6" cy="9" r="2.5" fill="#0f172a"/><circle cx="7" cy="9" r="2.5" fill="#0f172a"/>
+                        <path d="M-4,17 Q0,21 4,17" fill="none" stroke="#9a3412" stroke-width="2.5" stroke-linecap="round"/>
+                        <rect x="-22" y="60" width="44" height="20" rx="8" fill="#1d4ed8"/>
+                        <text x="0" y="74" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">A</text>
+                    </g>
+                    <g transform="translate(385,305)">
+                        <rect x="-18" y="30" width="36" height="66" rx="14" fill="#059669"/>
+                        <circle cx="0" cy="8" r="21" fill="#fde68a"/>
+                        <path d="M-22,12 C-23,-14 23,-14 22,12 C22,20 17,20 17,8 C9,-4 -9,-4 -17,8 C-17,20 -22,20 -22,12 Z" fill="#451a03"/>
+                        <circle cx="-7" cy="9" r="2.5" fill="#0f172a"/><circle cx="6" cy="9" r="2.5" fill="#0f172a"/>
+                        <path d="M-5,17 Q0,22 5,17" fill="none" stroke="#9a3412" stroke-width="2.5" stroke-linecap="round"/>
+                        <rect x="-22" y="60" width="44" height="20" rx="8" fill="#047857"/>
+                        <text x="0" y="74" text-anchor="middle" fill="#fff" font-size="11" font-weight="900">B</text>
+                    </g>
+                </svg>
+            `
+        };
+
+        // --- CONVERSATION SCENES DATA ---
+        const conversationScenes = [
+            {
+                id: 1,
+                label: "Scene 1",
+                title: "At an Energy Exhibition",
+                badge: "badge-bio",
+                icon: "fa-leaf",
+                lines: [
+                    { speaker: "Student A", en: "What are these?", zh: "這些是什麼？" },
+                    { speaker: "Student B", en: "They are examples of renewable energy.", zh: "它們是再生能源的例子。" },
+                    { speaker: "Student A", en: "Can you name some?", zh: "你可以說出一些嗎？" },
+                    { speaker: "Student B", en: "Solar, wind, water, geothermal, and biomass energy!", zh: "太陽能、風力能、水力能、地熱能和生質能！" }
+                ]
+            },
+            {
+                id: 2,
+                label: "Scene 2",
+                title: "At an Energy Museum",
+                badge: "badge-fossil",
+                icon: "fa-landmark",
+                lines: [
+                    { speaker: "Student A", en: "What are some examples of non-renewable energy?", zh: "有哪些非再生能源的例子？" },
+                    { speaker: "Student B", en: "Coal, oil, natural gas, and nuclear energy.", zh: "煤炭、石油、天然氣和核能。" },
+                    { speaker: "Student A", en: "Are coal, oil, and natural gas fossil fuels?", zh: "煤炭、石油和天然氣是化石燃料嗎？" },
+                    { speaker: "Student B", en: "Yes, they are!", zh: "是的！" }
+                ]
+            },
+            {
+                id: 3,
+                label: "Scene 3",
+                title: "At the Beach",
+                badge: "badge-wind",
+                icon: "fa-umbrella-beach",
+                lines: [
+                    { speaker: "Student A", en: "Look! What are those in the sea?", zh: "看！海上的那些是什麼？" },
+                    { speaker: "Student B", en: "They are offshore wind turbines.", zh: "它們是離岸風力機。" },
+                    { speaker: "Student A", en: "What do they do?", zh: "它們是做什麼的？" },
+                    { speaker: "Student B", en: "They use wind to make electricity.", zh: "它們利用風來發電。" },
+                    { speaker: "Student A", en: "What do we call a group of them?", zh: "我們稱一群這樣的風力機為什麼？" },
+                    { speaker: "Student B", en: "An offshore wind farm!", zh: "離岸風力發電廠！" }
+                ]
+            },
+            {
+                id: 4,
+                label: "Scene 4",
+                title: "On a Trip to the Mountains",
+                badge: "badge-solar",
+                icon: "fa-mountain-sun",
+                lines: [
+                    { speaker: "Student A", en: "What are those on the hills?", zh: "山丘上的那些是什麼？" },
+                    { speaker: "Student B", en: "They are onshore wind turbines.", zh: "它們是陸上風力機。" },
+                    { speaker: "Student A", en: "Are they offshore wind turbines?", zh: "它們是離岸風力機嗎？" },
+                    { speaker: "Student B", en: "No! They are on land.", zh: "不是！它們在陸地上。" }
+                ]
+            },
+            {
+                id: 5,
+                label: "Scene 5",
+                title: "At a Nuclear Power Plant",
+                badge: "badge-nuclear",
+                icon: "fa-atom",
+                lines: [
+                    { speaker: "Student A", en: "What kind of power plant is this?", zh: "這是什麼類型的發電廠？" },
+                    { speaker: "Student B", en: "It's a nuclear power plant.", zh: "這是一座核能發電廠。" },
+                    { speaker: "Student A", en: "Is nuclear energy a fossil fuel?", zh: "核能是化石燃料嗎？" },
+                    { speaker: "Student B", en: "No! It is a different kind of non-renewable energy.", zh: "不是！它是另一種非再生能源。" }
+                ]
+            }
         ];
 
         let currentTab = 'learn';
@@ -836,24 +1432,26 @@
         window.onload = () => {
             generateParticles();
             updateLearnView();
+            renderSceneGrid();
         };
 
         // --- TAB SWITCHING ---
         function switchTab(tab) {
             playSfx('click');
+            stopDialoguePlayback();
             currentTab = tab;
             
-            ['learn', 'game', 'quiz', 'voice', 'ranking'].forEach(t => {
+            ['learn', 'game', 'quiz', 'voice', 'ranking', 'talk'].forEach(t => {
                 const btn = document.getElementById(`tab-${t}`);
                 if (!btn) return;
                 if (t === tab) {
-                    btn.className = "px-3 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-blue-500 to-indigo-600 text-white shadow-md transition-all duration-300 flex items-center space-x-1.5 whitespace-nowrap";
+                    btn.className = "px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-gradient-to-r from-blue-500 to-indigo-600 text-white shadow-md transition-all duration-300 flex items-center space-x-1.5 whitespace-nowrap";
                 } else {
-                    btn.className = "px-3 sm:px-5 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white hover:bg-white/10 transition-all duration-300 flex items-center space-x-1.5 whitespace-nowrap";
+                    btn.className = "px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-300 hover:text-white hover:bg-white/10 transition-all duration-300 flex items-center space-x-1.5 whitespace-nowrap";
                 }
             });
 
-            ['learn', 'game', 'quiz', 'voice', 'ranking'].forEach(t => {
+            ['learn', 'game', 'quiz', 'voice', 'ranking', 'talk'].forEach(t => {
                 const sec = document.getElementById(`sec-${t}`);
                 if (!sec) return;
                 if (t === tab) {
@@ -871,6 +1469,7 @@
 
             if (tab === 'game') initGame();
             else if (tab === 'ranking') loadRanking();
+            else if (tab === 'talk') closeScene(false);
         }
 
         // --- CATEGORY 1: LEARN LOGIC ---
@@ -1521,6 +2120,233 @@
             renderList(mcqBoard, listMCQ, vocabData.length, 'text-pink-500');
             renderList(voiceBoard, listVoice, vocabData.length, 'text-teal-500');
         };
+
+        // --- CATEGORY 6: CONVERSATION PRACTICE LOGIC ---
+        let activeSceneIndex = 0;
+        let showTranslation = false;
+        let talkSpeed = 1.0;
+        let isPlayingAll = false;
+
+        function renderSceneGrid() {
+            const grid = document.getElementById('talk-scenes-grid');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            conversationScenes.forEach((scene, idx) => {
+                const card = document.createElement('button');
+                card.className = "glass-card rounded-3xl p-4 flex flex-col items-center text-left border-4 border-white/70 hover:border-yellow-400 shadow-xl transition-all duration-300 transform hover:scale-[1.03] active:scale-95 group overflow-hidden";
+                card.onclick = () => openScene(idx);
+
+                card.innerHTML = `
+                    <div class="w-full h-40 sm:h-44 rounded-2xl bg-slate-100 overflow-hidden mb-3 relative flex items-center justify-center border border-slate-200/80">
+                        <div class="w-full h-full group-hover:scale-105 transition-transform duration-300">
+                            ${sceneIllustrations[scene.id]}
+                        </div>
+                        <span class="absolute top-2.5 left-2.5 px-3 py-1 rounded-full text-xs font-extrabold text-white shadow-md uppercase tracking-wider ${scene.badge}">
+                            <i class="fa-solid ${scene.icon} mr-1"></i>${scene.label}
+                        </span>
+                    </div>
+                    <div class="w-full px-1 flex items-center justify-between gap-2">
+                        <h3 class="text-base sm:text-xl font-black text-slate-800 leading-tight group-hover:text-blue-600 transition-colors">${scene.title}</h3>
+                        <span class="w-9 h-9 rounded-full bg-blue-100 text-blue-600 group-hover:bg-blue-600 group-hover:text-white flex items-center justify-center flex-none transition-colors shadow-sm">
+                            <i class="fa-solid fa-arrow-right text-sm"></i>
+                        </span>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function openScene(index) {
+            playSfx('click');
+            stopDialoguePlayback();
+            activeSceneIndex = index;
+            showTranslation = false;
+
+            document.getElementById('talk-grid-view').classList.add('hidden');
+            document.getElementById('talk-scene-view').classList.remove('hidden');
+
+            renderActiveScene();
+        }
+
+        function closeScene(withSound = true) {
+            if (withSound) playSfx('click');
+            stopDialoguePlayback();
+            document.getElementById('talk-scene-view').classList.add('hidden');
+            document.getElementById('talk-grid-view').classList.remove('hidden');
+        }
+
+        function prevScene() {
+            playSfx('click');
+            stopDialoguePlayback();
+            activeSceneIndex = (activeSceneIndex - 1 + conversationScenes.length) % conversationScenes.length;
+            showTranslation = false;
+            renderActiveScene();
+        }
+
+        function nextScene() {
+            playSfx('click');
+            stopDialoguePlayback();
+            activeSceneIndex = (activeSceneIndex + 1) % conversationScenes.length;
+            showTranslation = false;
+            renderActiveScene();
+        }
+
+        function renderActiveScene() {
+            const scene = conversationScenes[activeSceneIndex];
+
+            const badge = document.getElementById('scene-badge');
+            badge.className = `inline-block px-3 py-1 rounded-full text-xs font-bold text-white shadow-md uppercase tracking-wider ${scene.badge}`;
+            badge.innerText = scene.label;
+
+            document.getElementById('scene-title').innerText = scene.title;
+            document.getElementById('scene-counter').innerText = `${activeSceneIndex + 1} / ${conversationScenes.length}`;
+
+            const artContainer = document.getElementById('scene-art-container');
+            artContainer.innerHTML = sceneIllustrations[scene.id];
+
+            updateTranslateButtonUI();
+
+            const list = document.getElementById('scene-dialogue-list');
+            list.innerHTML = '';
+
+            scene.lines.forEach((line, idx) => {
+                const isA = line.speaker === "Student A";
+                const row = document.createElement('div');
+                row.id = `dialogue-line-${idx}`;
+                row.onclick = () => speakSingleLine(idx);
+                row.className = `cursor-pointer rounded-2xl p-3 sm:p-4 border-2 transition-all duration-200 flex items-start gap-3 shadow-sm hover:shadow-md ${
+                    isA 
+                        ? 'bg-blue-50/90 border-blue-200 hover:border-blue-400' 
+                        : 'bg-emerald-50/90 border-emerald-200 hover:border-emerald-400'
+                }`;
+
+                row.innerHTML = `
+                    <div class="flex-none flex flex-col items-center">
+                        <span class="px-2.5 py-1 rounded-lg text-[11px] sm:text-xs font-black uppercase tracking-wider text-white shadow-sm ${
+                            isA ? 'bg-blue-600' : 'bg-emerald-600'
+                        }">${line.speaker}</span>
+                    </div>
+                    <div class="flex-grow min-w-0">
+                        <p class="text-base sm:text-xl lg:text-2xl font-extrabold text-slate-800 leading-snug">${line.en}</p>
+                        <p class="dialogue-zh text-sm sm:text-base font-bold text-slate-500 mt-1 ${showTranslation ? '' : 'hidden'}">${line.zh}</p>
+                    </div>
+                    <div class="flex-none w-9 h-9 rounded-full bg-white/80 text-slate-600 flex items-center justify-center shadow-sm border border-slate-200/80">
+                        <i class="fa-solid fa-volume-high text-sm"></i>
+                    </div>
+                `;
+                list.appendChild(row);
+            });
+        }
+
+        function toggleTranslation() {
+            playSfx('click');
+            showTranslation = !showTranslation;
+            updateTranslateButtonUI();
+            document.querySelectorAll('#scene-dialogue-list .dialogue-zh').forEach(el => {
+                if (showTranslation) el.classList.remove('hidden');
+                else el.classList.add('hidden');
+            });
+        }
+
+        function updateTranslateButtonUI() {
+            const btn = document.getElementById('btn-translate');
+            const txt = document.getElementById('btn-translate-text');
+            if (!btn || !txt) return;
+            if (showTranslation) {
+                btn.className = "px-3.5 py-1.5 rounded-full bg-indigo-600 hover:bg-indigo-500 text-white font-extrabold text-xs sm:text-sm transition-all flex items-center gap-1.5 shadow-md active:scale-95";
+                txt.innerText = "Hide 中文";
+            } else {
+                btn.className = "px-3.5 py-1.5 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-700 font-extrabold text-xs sm:text-sm transition-all flex items-center gap-1.5 shadow-sm active:scale-95";
+                txt.innerText = "Translate (中文)";
+            }
+        }
+
+        function setTalkSpeed(speed) {
+            playSfx('click');
+            talkSpeed = speed;
+            const b1 = document.getElementById('talk-speed-1');
+            const b07 = document.getElementById('talk-speed-07');
+            if (speed === 1.0) {
+                b1.className = "px-3 py-1.5 rounded-full bg-yellow-400 text-slate-900 font-black text-xs sm:text-sm transition-all shadow-md";
+                b07.className = "px-3 py-1.5 rounded-full text-yellow-300 hover:text-white font-bold text-xs sm:text-sm transition-all";
+            } else {
+                b07.className = "px-3 py-1.5 rounded-full bg-yellow-400 text-slate-900 font-black text-xs sm:text-sm transition-all shadow-md";
+                b1.className = "px-3 py-1.5 rounded-full text-yellow-300 hover:text-white font-bold text-xs sm:text-sm transition-all";
+            }
+        }
+
+        function clearDialogueHighlights() {
+            document.querySelectorAll('#scene-dialogue-list > div').forEach(el => {
+                el.classList.remove('dialogue-speaking');
+            });
+        }
+
+        function stopDialoguePlayback() {
+            isPlayingAll = false;
+            window.speechSynthesis.cancel();
+            clearDialogueHighlights();
+            const icon = document.getElementById('btn-play-all-icon');
+            const txt = document.getElementById('btn-play-all-text');
+            if (icon) icon.className = "fa-solid fa-play";
+            if (txt) txt.innerText = "Play All";
+        }
+
+        function speakSingleLine(idx) {
+            stopDialoguePlayback();
+            const scene = conversationScenes[activeSceneIndex];
+            const line = scene.lines[idx];
+            if (!line) return;
+
+            const row = document.getElementById(`dialogue-line-${idx}`);
+            if (row) row.classList.add('dialogue-speaking');
+
+            const utterance = new SpeechSynthesisUtterance(line.en);
+            utterance.lang = 'en-US';
+            utterance.rate = talkSpeed;
+            utterance.onend = () => clearDialogueHighlights();
+            utterance.onerror = () => clearDialogueHighlights();
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function togglePlayAllDialogue() {
+            playSfx('click');
+            if (isPlayingAll) {
+                stopDialoguePlayback();
+                return;
+            }
+            isPlayingAll = true;
+            document.getElementById('btn-play-all-icon').className = "fa-solid fa-stop";
+            document.getElementById('btn-play-all-text').innerText = "Stop";
+            playDialogueSequence(0);
+        }
+
+        function playDialogueSequence(idx) {
+            if (!isPlayingAll) return;
+            const scene = conversationScenes[activeSceneIndex];
+            if (idx >= scene.lines.length) {
+                stopDialoguePlayback();
+                return;
+            }
+
+            clearDialogueHighlights();
+            const row = document.getElementById(`dialogue-line-${idx}`);
+            if (row) {
+                row.classList.add('dialogue-speaking');
+                row.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+
+            const utterance = new SpeechSynthesisUtterance(scene.lines[idx].en);
+            utterance.lang = 'en-US';
+            utterance.rate = talkSpeed;
+            utterance.onend = () => {
+                if (isPlayingAll) {
+                    setTimeout(() => playDialogueSequence(idx + 1), 350);
+                }
+            };
+            utterance.onerror = () => stopDialoguePlayback();
+            window.speechSynthesis.speak(utterance);
+        }
     </script>
 </body>
 </html>
